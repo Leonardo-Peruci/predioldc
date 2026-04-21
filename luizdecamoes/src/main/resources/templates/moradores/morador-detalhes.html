@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Moradores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <div class="row">
+        <br>
+        <br>
+        <h1>Morador</h1>
+        <hr>
+        <div class="col-3">
+            <h4>Nome:</h4>
+            <p th:text="${morador.nome}">Nome: </p>
+        </div>
+        <div class="col-3">
+            <h4>Apartamento:</h4>
+            <p th:text="${morador.apt}">Apartamento: </p>
+        </div>
+        <div class="col-3">
+            <h4>Telefone:</h4>
+            <p th:text="${morador.telefone}">Telefone: </p>
+        </div>
+        <br>
+        <br>
+        <h1>Carros</h1>
+        <hr>
+    </div>
+    <div>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+            <tr>
+                <th>Modelo</th>
+                <th>Marca</th>
+                <th>Cor</th>
+                <th>Placa</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="carro: ${morador.carros}">
+                <td th:text="${carro.modelo}"/>
+                <td th:text="${carro.marca}"/>
+                <td th:text="${carro.cor}"/>
+                <td th:text="${carro.placa}"/>
+            </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/moradores/lista}" class="btn btn-secondary">Voltar</a>
+    </div>
+</div>
+</body>
+</html>

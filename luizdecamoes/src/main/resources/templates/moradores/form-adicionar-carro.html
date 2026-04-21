@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar carro ao morador</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+<form method="post" th:action="@{/moradores/adicionarCarro}">
+    <label>Morador:
+        <select  id="idMoradores" name="idMoradores" required onchange="carregarCarros()">
+            <option value="">-- selecione o morador --</option>
+            <option th:each="morador : ${moradores}"
+                    th:value="${morador.idMoradores}"
+                    th:text="${morador.nome}">
+            </option></select>
+    </label>
+    <label>Carro:
+        <select id="idCarros" name="idCarros" required>
+            <option value="">-- selecione o carro --</option>
+        </select>
+    </label>
+    <button type="submit" class="btn btn-info col-2">Adicionar o carro ao morador</button>
+</form>
+<a th:href="@{/moradores/lista}">Voltar</a>
+<script>
+    function carregarCarros(){
+
+    const id = document.getElementById("idMoradores").value;
+    const selectCarros = document.getElementById("idCarros");
+
+    console.log("Mudou morador");
+    console.log("Morador ID:", id);
+
+    selectCarros.innerHTML = '<option value="">Carregando...</option>';
+
+    if (!id) {
+        selectCarros.innerHTML = '<option value="">-- selecione o carro --</option>';
+        return;
+    }
+
+    fetch(`/moradores/carros/${id}`)
+        .then(response => response.json())
+        .then(carros => {
+
+            selectCarros.innerHTML = '<option value="">-- selecione o carro --</option>';
+
+            carros.forEach(carro => {
+                const option = document.createElement("option");
+                option.value = carro.idCarros;
+                option.text = carro.placa;
+                selectCarros.appendChild(option);
+            });
+        });
+}
+</script>
+</body>
+</html>

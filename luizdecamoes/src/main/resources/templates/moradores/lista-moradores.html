@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Moradores</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <h3>Diretório moradores</h3>
+    <hr>
+    <a th:href="@{/moradores/formulario}"
+       class="btn btn-primary btn-sm mb-3">
+        Adicionar morador
+    </a>
+    <a th:href="@{/carros/formulario}"
+       class="btn btn-primary btn-sm mb-3">
+        Adicionar carro
+    </a>
+    <a th:href="@{/carros/lista}"
+       class="btn btn-primary btn-sm mb-3">
+        Lista carros
+    </a>
+    <a th:href="@{/moradores/formularioCarro}"
+               class="btn btn-primary btn-sm mb-3">
+        Adicionar carro ao morador
+    </a>
+    <a>
+        <input type="text" id="buscar" placeholder="Buscar morador">
+    </a>
+
+    <table class="table table-bordered table-striped" id="tabelaMoradores">
+        <thead class="table-dark">
+        <tr>
+            <th>Nome</th>
+            <th>Apartamento</th>
+            <th>Telefone</th>
+            <th>Data de entrada</th>
+            <th>Data de saída</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tempMorador: ${moradores}">
+            <td th:text="${tempMorador.nome}"/>
+            <td th:text="${tempMorador.apt}"/>
+            <td th:text="${tempMorador.telefone}"/>
+            <td th:text="${tempMorador.dataEntrada}"/>
+            <td th:text="${tempMorador.dataSaida}"/>
+            <td>
+                <a  th:href="@{/moradores/{id}(moradoresId=${tempMorador.idMoradores})}" class="btn btn-primary btn-sm">
+                    Ver detalhes
+                </a>
+                <a  th:href="@{/moradores/formularioEditar(moradoresId=${tempMorador.idMoradores})}" class="btn btn-info btn-sm">
+                    Editar
+                </a>
+                <a  th:href="@{/moradores/apagar(moradoresId=${tempMorador.idMoradores})}" class="btn btn-danger btn-sm" onclick="if (!(confirm('Quer apagar este morador?'))) return false">
+                    Apagar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script>
+    document.getElementById("buscar").addEventListener("input", function () {
+      const filtro = this.value.toLowerCase();
+      const linhas = document.querySelectorAll("#tabelaMoradores tbody tr");
+
+      linhas.forEach(linha => {
+        const nome = linha.cells[0].textContent.toLowerCase(); // coluna Nome
+        linha.style.display = nome.includes(filtro) ? "" : "none";
+      });
+    });
+</script>
+</body>
+</html>

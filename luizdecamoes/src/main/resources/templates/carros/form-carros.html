@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Adicionar carros</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>
+
+<div class="container">
+
+    <h3>Diretório carro</h3>
+    <hr>
+
+    <p class="h4 mb-4">Novo Carro</p>
+
+    <form th:action="@{/carros/adicionar}" th:object="${carros}" method="POST">
+
+        <input type="hidden" th:field="*{idCarros}">
+
+        <input type="text" th:field="*{modelo}" class="form-control mb-4 w-25" placeholder="Modelo">
+
+        <input type="text" th:field="*{marca}" class="form-control mb-4 w-25" placeholder="Marca">
+
+        <input type="text" th:field="*{cor}" class="form-control mb-4 w-25" placeholder="Cor">
+
+        <input type="text" th:field="*{placa}" class="form-control mb-4 w-25" placeholder="Placa">
+
+        <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="4" value=""
+               oninput="this.value = this.value.replace(/[^0-9]/g, '')" th:field="*{apt}" class="form-control mb-4 w-25" placeholder="Apartamento">
+
+        <button type="submit" class="btn btn-info col-2">Save</button>
+
+    </form>
+
+    <hr>
+    <a th:href="@{/moradores/lista}">Voltar</a>
+
+</div>
+
+</body>
+</html>
